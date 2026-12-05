@@ -348,6 +348,322 @@
       })(n);
     }
   }
+
+  /* ---------- Galeri poster + lightbox (poster.html) ---------- */
+  var posterGrid = document.getElementById("posterGrid");
+  if (posterGrid) {
+    /* Urutan judul = nomor file: judul pertama untuk poster-1, dst. */
+    var JUDUL_POSTER = [
+      "Sulhan Alwi Rohman",
+      "Zanira Nurul",
+      "Arin Siti",
+      "Miranda Oktavia",
+      "Ismi Laras",
+      "Yuli Santika",
+      "Destri Aura",
+      "Syahda Aulia",
+    ];
+    var AWALAN_POSTER =
+      "gambar/poster-"; /* file: gambar/poster-1.jpg, poster-2.png, ... */
+    var EKSTENSI_POSTER = ["png", "jpg", "jpeg"];
+    var daftarPoster = [];
+    var posterAktif = -1;
+
+    /* --- Lightbox --- */
+    var lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.hidden = true;
+    lb.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Tutup">×</button>' +
+      '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Sebelumnya">‹</button>' +
+      '<figure class="lightbox-body"><img alt=""><figcaption></figcaption></figure>' +
+      '<button type="button" class="lightbox-nav lightbox-next" aria-label="Berikutnya">›</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector("img");
+    var lbCap = lb.querySelector("figcaption");
+
+    function bukaPoster(i) {
+      posterAktif = i;
+      lbImg.src = daftarPoster[i].src;
+      lbImg.alt = daftarPoster[i].judul;
+      lbCap.textContent = daftarPoster[i].judul;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function tutupPoster() {
+      lb.hidden = true;
+      lbImg.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+    function geserPoster(arah) {
+      var ada = [];
+      daftarPoster.forEach(function (d, i) {
+        if (d.src) ada.push(i);
+      });
+      var pos = ada.indexOf(posterAktif);
+      if (pos === -1 || ada.length < 2) return;
+      bukaPoster(ada[(pos + arah + ada.length) % ada.length]);
+    }
+
+    lb.querySelector(".lightbox-close").addEventListener("click", tutupPoster);
+    lb.querySelector(".lightbox-prev").addEventListener("click", function () {
+      geserPoster(-1);
+    });
+    lb.querySelector(".lightbox-next").addEventListener("click", function () {
+      geserPoster(1);
+    });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) tutupPoster();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") tutupPoster();
+      if (e.key === "ArrowLeft") geserPoster(-1);
+      if (e.key === "ArrowRight") geserPoster(1);
+    });
+
+    /* --- Kisi poster --- */
+    JUDUL_POSTER.forEach(function (judul, i) {
+      var nomor = i + 1;
+      var data = { judul: judul, src: null };
+      daftarPoster.push(data);
+
+      var fig = document.createElement("figure");
+      fig.className = "poster-item";
+
+      var frame = document.createElement("button");
+      frame.type = "button";
+      frame.className = "poster-frame g" + ((i % 6) + 1);
+      frame.disabled = true; /* aktif setelah foto ditemukan */
+      frame.setAttribute("aria-label", "Buka " + judul);
+
+      var img = document.createElement("img");
+      img.alt = judul;
+      img.loading = "lazy";
+      var urutan = 0;
+
+      img.onload = function () {
+        data.src = img.src;
+        frame.disabled = false;
+        frame.classList.add("ada");
+      };
+      img.onerror = function () {
+        urutan++;
+        if (urutan < EKSTENSI_POSTER.length) {
+          img.src = AWALAN_POSTER + nomor + "." + EKSTENSI_POSTER[urutan];
+        } else {
+          img.remove();
+          /* tidak ada foto: tetap kotak warna */
+        }
+      };
+      img.src = AWALAN_POSTER + nomor + "." + EKSTENSI_POSTER[0];
+
+      frame.addEventListener("click", function () {
+        bukaPoster(i);
+      });
+
+      var cap = document.createElement("figcaption");
+      cap.textContent = judul;
+
+      frame.appendChild(img);
+      fig.appendChild(frame);
+      fig.appendChild(cap);
+      posterGrid.appendChild(fig);
+    });
+  }
+  /* ---------- Podcast (podcast.html) ---------- */
+  var podPlayer = document.getElementById("podPlayer");
+  if (podPlayer) {
+    /* Ganti dengan link video podcast asli milikmu */
+    var EPISODE = {
+      label: "Episode 1",
+      judul: "Gamon Jurusan Impian",
+      narasumber: "Career Adaptability Team",
+      durasi: "12 menit",
+      link: "https://youtu.be/APOl-QFE0gs",
+    };
+
+    /* ID video YouTube */
+    function ambilIdYoutube(teks) {
+      teks = String(teks || "").trim();
+      if (/^[\w-]{11}$/.test(teks)) return teks;
+
+      try {
+        var url = new URL(teks);
+        if (url.hostname.includes("youtu.be")) {
+          return url.pathname.replace("/", "").slice(0, 11);
+        }
+        if (url.searchParams.get("v")) {
+          return url.searchParams.get("v").slice(0, 11);
+        }
+        var jalur = url.pathname.match(/\/(?:embed|shorts|live)\/([\w-]{11})/);
+        if (jalur) return jalur[1];
+      } catch (e) {
+        var m = teks.match(
+          /(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/,
+        );
+        if (m) return m[1];
+      }
+      return "";
+    }
+
+    var idVideo = ambilIdYoutube(EPISODE.link);
+
+    /* Pemutar video */
+    var podVideo = document.createElement("div");
+    if (idVideo) {
+      podVideo.className = "pod-video";
+      var iframePod = document.createElement("iframe");
+      iframePod.src = "https://www.youtube.com/embed/" + idVideo + "?rel=0";
+      iframePod.title = EPISODE.judul;
+      iframePod.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframePod.referrerPolicy = "strict-origin-when-cross-origin";
+      iframePod.allowFullscreen = true;
+      podVideo.appendChild(iframePod);
+    } else {
+      podVideo.className = "pod-video kosong";
+      podVideo.textContent = "Video episode ini segera hadir";
+    }
+
+    /* Keterangan di bawah video */
+    var podInfo = document.createElement("div");
+    podInfo.className = "pod-info";
+
+    var podLabel = document.createElement("span");
+    podLabel.className = "tag";
+    podLabel.textContent = EPISODE.label;
+
+    var podJudul = document.createElement("h2");
+    podJudul.textContent = EPISODE.judul;
+
+    var podNara = document.createElement("p");
+    podNara.textContent =
+      EPISODE.narasumber + (EPISODE.durasi ? " · " + EPISODE.durasi : "");
+
+    podInfo.appendChild(podLabel);
+    podInfo.appendChild(podJudul);
+    podInfo.appendChild(podNara);
+
+    podPlayer.appendChild(podVideo);
+    podPlayer.appendChild(podInfo);
+  }
+  /* ---------- About Us: foto kelompok + anggota zigzag (about.html) ---------- */
+  var abtList = document.getElementById("abtList");
+  if (abtList) {
+    /* Data anggota. Urutan = nomor file foto: anggota pertama memakai abt-1, dst.
+       detail = baris keterangan kecil (boleh dikosongkan: detail: []) */
+    var ANGGOTA = [
+      {
+        nama: "Sulhan Alwi Rohman",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010086", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Syahda Aulia",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Yuli Santika",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Zanira Nurul K.",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 12540", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Destri Aura T.",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Ismi Laras U",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Arin Siti B.",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+      {
+        nama: "Miranda Okatavia R.",
+        peran: "Anggota",
+        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+      },
+    ];
+    var FOTO_KELOMPOK = "gambar/abt-kelompok";
+    var AWALAN_ANGGOTA = "gambar/abt-";
+    var EKSTENSI_ABT = ["png", "jpg", "jpeg"];
+
+    function buatElAbt(tag, kelas, teks) {
+      var n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks) n.textContent = teks;
+      return n;
+    }
+
+    /* foto  */
+    function muatFotoAbt(tanpaEkstensi, wadah, alt) {
+      var img = document.createElement("img");
+      img.alt = alt;
+      img.loading = "lazy";
+      var urutan = 0;
+      img.onload = function () {
+        wadah.classList.add("ada");
+      };
+      img.onerror = function () {
+        urutan++;
+        if (urutan < EKSTENSI_ABT.length) {
+          img.src = tanpaEkstensi + "." + EKSTENSI_ABT[urutan];
+        } else {
+          img.remove();
+        }
+      };
+      img.src = tanpaEkstensi + "." + EKSTENSI_ABT[0];
+      wadah.appendChild(img);
+    }
+
+    /* Foto kelompok */
+    var abtGroup = document.getElementById("abtGroup");
+    if (abtGroup) muatFotoAbt(FOTO_KELOMPOK, abtGroup, "Foto kelompok");
+
+    /* Anggota: ganjil foto di kiri, genap foto di kanan  */
+    ANGGOTA.forEach(function (a, i) {
+      var item = buatElAbt("article", "abt-item");
+
+      var foto = buatElAbt("div", "abt-foto g" + ((i % 6) + 1));
+      muatFotoAbt(AWALAN_ANGGOTA + (i + 1), foto, a.nama);
+
+      var isi = buatElAbt("div", "abt-isi");
+      isi.appendChild(buatElAbt("span", "tag", a.peran));
+      isi.appendChild(buatElAbt("h3", "", a.nama));
+      isi.appendChild(buatElAbt("p", "", a.bio));
+
+      if (a.detail && a.detail.length) {
+        var ul = buatElAbt("ul", "abt-detail");
+        a.detail.forEach(function (d) {
+          ul.appendChild(buatElAbt("li", "", d));
+        });
+        isi.appendChild(ul);
+      }
+
+      item.appendChild(foto);
+      item.appendChild(isi);
+      abtList.appendChild(item);
+    });
+  }
   /* ---------- Tahun di footer ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

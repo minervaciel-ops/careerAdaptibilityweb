@@ -30,7 +30,7 @@ window.ARTICLES = [
   },
   {
     id: 2,
-    kategori: "Adaptibility",
+    kategori: "Adaptability",
     judul:
       "Side Hustle Sebagai Sarana Pengembangan Career Adaptability Pada Gen Z",
     ringkasan:
@@ -61,7 +61,7 @@ window.ARTICLES = [
   {
     id: 3,
     kategori: "SDM",
-    judul: "Pengembangan Career Adaptibility Mahasiswa melalui Inovasi SDM  ",
+    judul: "Pengembangan Career Adaptability Mahasiswa melalui Inovasi SDM  ",
     ringkasan:
       "Memasuki dunia kerja kini bukan perkara mudah bagi lulusan perguruan tinggi. Data Survei Angkatan Kerja Nasional (Sakernas) BPS edisi Mei 2026 yang diolah CNBC Indonesia menunjukkan sekitar 1,03 juta lulusan Diploma IV hingga S3 masih menganggur, baik pada Februari maupun Mei 2026.",
     tanggal: "12 Nov 2026",
