@@ -366,7 +366,7 @@
     ];
     var AWALAN_POSTER =
       "gambar/poster-"; /* file: gambar/poster-1.jpg, poster-2.png, ... */
-    var EKSTENSI_POSTER = ["png", "jpg", "jpeg", "png", "jpg", "jpeg"];
+    var EKSTENSI_POSTER = ["png", "jpg", "jpeg", "PNG", "JPG", "JPEG"];
     var daftarPoster = [];
     var posterAktif = -1;
 
@@ -606,7 +606,7 @@
     ];
     var FOTO_KELOMPOK = "gambar/abt-kelompok";
     var AWALAN_ANGGOTA = "gambar/abt-";
-    var EKSTENSI_ABT = ["png", "jpg", "jpeg", "png", "jpg", "jpeg"];
+    var EKSTENSI_ABT = ["png", "jpg", "jpeg", "PNG", "JPG", "JPEG"];
 
     function buatElAbt(tag, kelas, teks) {
       var n = document.createElement(tag);
@@ -688,7 +688,7 @@
     ];
     var AWALAN_LIVE =
       "gambar/live-"; /* file: gambar/live-1.jpg ... live-4.jpg */
-    var EKSTENSI_LIVE = ["png", "jpg", "jpeg", "png", "jpg", "jpeg"];
+    var EKSTENSI_LIVE = ["png", "jpg", "jpeg", "PNG", "JPG", "JPEG"];
 
     LIVE.forEach(function (d, i) {
       var nomor = i + 1;
