@@ -305,7 +305,7 @@
       "Yuli santika",
       "ismi laras",
     ];
-    var EKSTENSI = ["png", "jpg", "jpeg", "png", "jpg", "jpeg"];
+    var EKSTENSI = ["png", "jpg", "jpeg", "PNG", "JPG", "JPEG"];
 
     for (var n = 1; n <= JUDUL_INFOGRAFIS.length; n++) {
       (function (nomor) {
