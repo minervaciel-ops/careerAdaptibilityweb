@@ -303,6 +303,7 @@
       "Destri Aura",
       "Zanira Nurul",
       "Yuli santika",
+      "ismi laras",
     ];
     var EKSTENSI = ["png", "jpg", "jpeg"];
 
