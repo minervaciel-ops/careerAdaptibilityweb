@@ -1013,9 +1013,9 @@ button {
 }
 /* ===== About Us: foto kelompok + anggota zigzag ===== */
 .abt-group {
-  max-width: 640px; 
+  max-width: 640px;
   margin: 0 0 28px;
-  aspect-ratio: 16 / 9; 
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   overflow: hidden;
   font-size: 0;
@@ -1055,7 +1055,7 @@ button {
 }
 .abt-item:nth-child(even) {
   grid-template-columns: 1fr 200px;
-} 
+}
 .abt-item:nth-child(even) .abt-foto {
   order: 2;
 }
@@ -1070,7 +1070,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover; 
+  object-fit: cover;
   object-position: center top;
 }
 
@@ -1122,5 +1122,67 @@ button {
   }
   .abt-item:nth-child(even) {
     grid-template-columns: 1fr 100px;
+  }
+}
+/* ===== Live Streaming: foto sesi (tegak, dari TikTok) berjejer ke samping ===== */
+.live-row {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(160px, 220px)
+  ); /* tiap foto maksimal 220 px lebarnya */
+  justify-content: start;
+  gap: 20px;
+}
+.live-item {
+  margin: 0;
+}
+
+.live-foto {
+  aspect-ratio: 9 / 16; /* bentuk tegak seperti layar HP; kotak warna sementara sebelum foto ada */
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0;
+}
+.live-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* foto utuh, tidak dipotong */
+}
+.live-foto.ada {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.live-item figcaption {
+  margin-top: 10px;
+  display: grid;
+  gap: 2px;
+}
+.live-item figcaption strong {
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.live-item figcaption span {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* HP: tetap berjejer ke samping, digeser dengan jari */
+@media (max-width: 720px) {
+  .live-row {
+    display: flex;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 0 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+  }
+  .live-item {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
   }
 }

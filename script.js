@@ -477,7 +477,7 @@
     /* Ganti dengan link video podcast asli milikmu */
     var EPISODE = {
       label: "Episode 1",
-      judul: "Gamon Jurusan Impian",
+      judul: "Takut salah jurusan, takut salah masa depan",
       narasumber: "Career Adaptability Team",
       durasi: "12 menit",
       link: "https://youtu.be/APOl-QFE0gs",
@@ -563,44 +563,44 @@
       {
         nama: "Syahda Aulia",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "fun fact nya suka mengamati karakter dan perilaku orang sampe kadang kepikiran sendiri, suka kegiatan volunteer terlebih lagi kalo sama anak anak.",
+        detail: ["NIM: 1254010113", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Yuli Santika",
         peran: "Anggota",
         bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        detail: ["NIM: 1254010102", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Zanira Nurul K.",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 12540", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "Bisa tidur dalam keadaan berisik.",
+        detail: ["NIM: 1254010100", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Destri Aura T.",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "Gak suka ikan tapi suka ikan asin",
+        detail: ["NIM: 1254010105", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Ismi Laras U",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "Kalau tidur harus ada bantal bucuk nya.",
+        detail: ["NIM: 1254010088", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Arin Siti B.",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "fun fact aku gabisa nyetrika baju.",
+        detail: ["NIM: 1254010073", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
         nama: "Miranda Okatavia R.",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
-        detail: ["NIM: 1254010", "Program Studi: Bimbingan Konseling Islam"],
+        bio: "fun fact aku itu suka banget makan sambil nonton atau demus.",
+        detail: ["NIM: 1254010074", "Program Studi: Bimbingan Konseling Islam"],
       },
     ];
     var FOTO_KELOMPOK = "gambar/abt-kelompok";
@@ -662,6 +662,71 @@
       item.appendChild(foto);
       item.appendChild(isi);
       abtList.appendChild(item);
+    });
+  }
+  /* ---------- Live Streaming: dokumentasi sesi (live-streaming.html) ---------- */
+  var liveRow = document.getElementById("liveRow");
+  if (liveRow) {
+    var LIVE = [
+      {
+        sesi: "Sesi pertanyaan 1",
+        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+      },
+      {
+        sesi: "Sesi pertanyaan 2",
+        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+      },
+      {
+        sesi: "Sesi pertanyaan 3",
+        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+      },
+      {
+        sesi: "Sesi pertanyaan 4",
+        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+      },
+    ];
+    var AWALAN_LIVE =
+      "gambar/live-"; /* file: gambar/live-1.jpg ... live-4.jpg */
+    var EKSTENSI_LIVE = ["png", "jpg", "jpeg"];
+
+    LIVE.forEach(function (d, i) {
+      var nomor = i + 1;
+
+      var fig = document.createElement("figure");
+      fig.className = "live-item";
+
+      var foto = document.createElement("div");
+      foto.className = "live-foto g" + ((i % 6) + 1);
+
+      var img = document.createElement("img");
+      img.alt = d.sesi;
+      img.loading = "lazy";
+      var urutan = 0;
+      img.onload = function () {
+        foto.classList.add("ada");
+      };
+      img.onerror = function () {
+        urutan++;
+        if (urutan < EKSTENSI_LIVE.length) {
+          img.src = AWALAN_LIVE + nomor + "." + EKSTENSI_LIVE[urutan];
+        } else {
+          img.remove();
+        }
+      };
+      img.src = AWALAN_LIVE + nomor + "." + EKSTENSI_LIVE[0];
+      foto.appendChild(img);
+
+      var cap = document.createElement("figcaption");
+      var judul = document.createElement("strong");
+      judul.textContent = d.sesi;
+      var ket = document.createElement("span");
+      ket.textContent = d.ket;
+      cap.appendChild(judul);
+      cap.appendChild(ket);
+
+      fig.appendChild(foto);
+      fig.appendChild(cap);
+      liveRow.appendChild(fig);
     });
   }
   /* ---------- Tahun di footer ---------- */
