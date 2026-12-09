@@ -557,7 +557,7 @@
       {
         nama: "Sulhan Alwi Rohman",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        bio: "Wajib Tidur minimal 7 jam perhari",
         detail: ["NIM: 1254010086", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
@@ -569,7 +569,7 @@
       {
         nama: "Yuli Santika",
         peran: "Anggota",
-        bio: "Tulis satu atau dua kalimat tentang anggota ini.",
+        bio: "Bisa tidur dimana saja.",
         detail: ["NIM: 1254010102", "Program Studi: Bimbingan Konseling Islam"],
       },
       {
@@ -599,7 +599,7 @@
       {
         nama: "Miranda Okatavia R.",
         peran: "Anggota",
-        bio: "fun fact aku itu suka banget makan sambil nonton atau demus.",
+        bio: "Kalo lagi nyanyi gabisa Buka mata",
         detail: ["NIM: 1254010074", "Program Studi: Bimbingan Konseling Islam"],
       },
     ];
@@ -670,19 +670,19 @@
     var LIVE = [
       {
         sesi: "Sesi pertanyaan 1",
-        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+        ket: "Awal mula sesi Live Streaming.",
       },
       {
         sesi: "Sesi pertanyaan 2",
-        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+        ket: "Peak Viewer.",
       },
       {
         sesi: "Sesi pertanyaan 3",
-        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+        ket: "Pertanyaan Pertama.",
       },
       {
         sesi: "Sesi pertanyaan 4",
-        ket: "Tuliskan topik atau pertanyaan yang dibahas pada sesi ini.",
+        ket: "DAftar Pertanyaan.",
       },
     ];
     var AWALAN_LIVE =
